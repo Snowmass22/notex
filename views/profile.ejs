@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+<body>
+    <h1 class="text-3xl mb-5 text-center"> welcome to your personal notes app</h1>
+    <div class="w-full min-h-screen bg-zinc-900 text-white p-10">
+          <h1 class="text-3xl mb-5">
+        Welcome <%= user.name %> :!
+    </h1>
+    <h4> logout <a class="bg-red-500 rounded-md px-3 py-2 text-sm mb-5 inline-block" href="/logout">here</a> </h4>
+    <h5> you can create a post</h5><br>
+    <form action="/post" method="post">
+        <textarea class="p-3 outline-none w-1/3 resize-none bg-transparent border-2 border-zinc-800 rounded-md" placeholder="whats on your mind?" name="content"></textarea>
+        <br><br>
+        <input type="submit" class="px-3 py-2 bg-blue-500 block rounded-md mt-2" value=" <%= user.name %>, you can post it now">
+    </form>
+    <div class="posts mt-20">
+        <h3 class="text-zinc-400">your posts</h3>
+        <div class="postcontainer mt-5">
+            <% user.post.forEach(function(post){ %>
+                
+                <div class="post w-1/3 p-4 mb-2 border-2 border-zinc-800">
+                    <h3 class="text-blue-500 mb-2">@<%= user.username %></h3>
+                    <p class="text-zinc-300"><%= post.content %></p>
+                    <small class="mt-2 inline-block"><%= post.likes.length %> likes</small>
+                    <br><a class="bg-red-500 rounded-md px-3 py-2 text-sm mb-5 inline-block" href="/deletepost/<%= post._id %>">delete</a>
+                    <a class="bg-green-500 rounded-md px-3 py-2 text-sm mb-5 inline-block" href="/editpost/<%= post._id %>">edit</a>
+                    <a class="bg-pink-500 rounded-md px-3 py-2 text-sm mb-5 inline-block" href="/likepost/<%= post._id %>">like</a>
+                    
+                </div>
+                
+            <% }) %>
+        </div>
+    </div>
+    </div>
+  
+</body>
+</html>

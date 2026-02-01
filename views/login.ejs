@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+</head>
+<body>
+     <h1 class="text-3xl mb-5 text-center"> welcome to your personal notes app</h1>
+   
+    <div class="w-full min-h-screen bg-zinc-900 text-white flex flex-col justify-center items-center">
+         <h1 class="bg-green-500 rounded-md px-3 py-2 text-sm mb-5 inline-block"> login form</h1>
+        <form action="/login" method="post">
+            <input class="px-3 py-2 bg-zinc-800 rounded-md outline-none" type="email" placeholder="email" name="email">
+            <br><br>
+            <input class="px-3 py-2 bg-zinc-800 rounded-md outline-none" type="password" placeholder="password" name="password">
+            <br><br>
+            <button class="px-5 py-2 bg-blue-500 rounded-md hover:bg-blue-600" type="submit">Login</button>
+        </form>
+</body>
+</html>
